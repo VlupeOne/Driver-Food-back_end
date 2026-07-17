@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-FinancialMotoboyApplication<FinancialMotoboy>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.finance.FinancialMotoboy.FinancialMotoboyApplication",
+            "projectName": "FinancialMotoboy",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
