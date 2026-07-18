@@ -1,6 +1,6 @@
 package com.finance.FinancialMotoboy.controller.dtos;
 
-public record AddresResponse(
+public record AddressResponse(
     String cep,
     String logradouro,
     String complemento,

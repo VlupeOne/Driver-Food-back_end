@@ -3,7 +3,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import com.finance.FinancialMotoboy.controller.dtos.AddresResponse;
+import com.finance.FinancialMotoboy.controller.dtos.AddressResponse;
 import com.finance.FinancialMotoboy.controller.dtos.DefaultUserResponse;
 import com.finance.FinancialMotoboy.controller.dtos.MotoboyResponse;
 import com.finance.FinancialMotoboy.controller.dtos.UserResponse;
@@ -60,8 +60,8 @@ public class UserService {
         return user;
     }
 
-    private AddresResponse toAddressResponse(Address address) {
-        return new AddresResponse(
+    private AddressResponse toAddressResponse(Address address) {
+        return new AddressResponse(
             address.getCep(),
             address.getLogradouro(),
             address.getComplemento(),

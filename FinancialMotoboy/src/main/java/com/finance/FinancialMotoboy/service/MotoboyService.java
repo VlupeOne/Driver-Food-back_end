@@ -3,22 +3,22 @@ package com.finance.FinancialMotoboy.service;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
-import com.finance.FinancialMotoboy.controller.dtos.AddresResponse;
+import com.finance.FinancialMotoboy.controller.dtos.AddressResponse;
 import com.finance.FinancialMotoboy.entities.Address;
 import com.finance.FinancialMotoboy.entities.Motoboy;
 import com.finance.FinancialMotoboy.entities.User;
-import com.finance.FinancialMotoboy.repositories.AddresRepository;
+import com.finance.FinancialMotoboy.repositories.AddressRepository;
 import com.finance.FinancialMotoboy.repositories.MotoboyRepository;
 
 @Service
 public class MotoboyService {
     private final UserService userService;
     private final MotoboyRepository repository;
-    private final AddresRepository addresRepository;
+    private final AddressRepository addressRepository;
 
-    public MotoboyService(MotoboyRepository repository, AddresRepository addresRepository, UserService userService) {
+    public MotoboyService(MotoboyRepository repository, AddressRepository addressRepository, UserService userService) {
         this.repository = repository;
-        this.addresRepository = addresRepository;
+        this.addressRepository = addressRepository;
         this.userService = userService;
     }
 
@@ -26,7 +26,7 @@ public class MotoboyService {
         repository.save(motoboy);
     }
 
-    public void saveAddress(Authentication authentication, AddresResponse addresResponse) {
+    public void saveAddress(Authentication authentication, AddressResponse addresResponse) {
 
         User user = userService.getAuthenticated(authentication);
 
@@ -43,10 +43,54 @@ public class MotoboyService {
             motoboy
         );
 
-        addresRepository.save(address);
+        addressRepository.save(address);
 
         motoboy.setAddress(address);
         repository.save(motoboy);
 
     }
+
+    public AddressResponse updateAddress(Authentication authentication, AddressResponse response) {
+
+        User user = userService.getAuthenticated(authentication);
+
+        Motoboy motoboy = (Motoboy) user;
+
+        Address address = motoboy.getAddress();
+
+        if (address == null) {
+            throw new RuntimeException("Endereço não encontrado");
+        }
+
+        address.setCep(response.cep());
+        address.setLogradouro(response.logradouro());
+        address.setComplemento(response.complemento());
+        address.setBairro(response.bairro());
+        address.setLocalidade(response.localidade());
+        address.setUf(response.uf());
+
+        addressRepository.save(address);
+
+        return new AddressResponse(
+            address.getCep(),
+            address.getLogradouro(),
+            address.getComplemento(),
+            address.getBairro(),
+            address.getLocalidade(),
+            address.getUf()
+        );
+    }
+
+    public Address update(AddressResponse response) {
+        return new Address(
+            response.cep(),
+            response.logradouro(),
+            response.complemento(),
+            response.bairro(),
+            response.localidade(),
+            response.uf()
+        );
+        
+    }
+
 }

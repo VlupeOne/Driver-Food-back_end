@@ -29,4 +29,14 @@ public class Address {
 
     @OneToOne(mappedBy = "address")
     private Motoboy motoboy;
+
+    public Address(String cep, String logradouro, String complemento, String bairro, String localidade, String uf) {
+        this.cep = cep;
+        this.logradouro = logradouro;
+        this.complemento = complemento;
+        this.bairro = bairro;
+        this.localidade = localidade;
+        this.uf = uf;
+    }
+
 }

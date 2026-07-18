@@ -3,13 +3,14 @@ package com.finance.FinancialMotoboy.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.finance.FinancialMotoboy.controller.dtos.AddresResponse;
+import com.finance.FinancialMotoboy.controller.dtos.AddressResponse;
 import com.finance.FinancialMotoboy.service.MotoboyService;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping("/motoboy")
@@ -21,8 +22,15 @@ public class MotoboyController {
     }
 
     @PostMapping("saveAdress")
-    public ResponseEntity<Void> saveAdress(Authentication authentication, @RequestBody AddresResponse addresResponse) {
-        service.saveAddress(authentication, addresResponse);
+    public ResponseEntity<Void> saveAdress(Authentication authentication, @RequestBody AddressResponse addressResponse) {
+        service.saveAddress(authentication, addressResponse);
+        
+        return ResponseEntity.ok().build();
+    }
+
+    @PutMapping("updateAddress")
+    public ResponseEntity<Void> updateAddress(Authentication authentication, @RequestBody AddressResponse addressResponse) {
+        service.updateAddress(authentication, addressResponse);
         
         return ResponseEntity.ok().build();
     }
