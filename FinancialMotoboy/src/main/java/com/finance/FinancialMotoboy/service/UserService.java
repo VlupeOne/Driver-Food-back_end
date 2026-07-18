@@ -3,9 +3,11 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.finance.FinancialMotoboy.controller.dtos.AddresResponse;
 import com.finance.FinancialMotoboy.controller.dtos.DefaultUserResponse;
 import com.finance.FinancialMotoboy.controller.dtos.MotoboyResponse;
 import com.finance.FinancialMotoboy.controller.dtos.UserResponse;
+import com.finance.FinancialMotoboy.entities.Address;
 import com.finance.FinancialMotoboy.entities.Motoboy;
 import com.finance.FinancialMotoboy.entities.User;
 import com.finance.FinancialMotoboy.repositories.UserRepository;
@@ -28,18 +30,15 @@ public class UserService {
     }
 
     public DefaultUserResponse getAuthenticatedUser(Authentication authentication) {
-
-        String email = authentication.getName();
-
-        User user = repository.findByEmail(email)
-                .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado"));
+        User user = getAuthenticated(authentication);
 
         if (user instanceof Motoboy motoboy) {
             return new MotoboyResponse(
                 motoboy.getName(),
                 motoboy.getEmail(),
                 motoboy.getMotorcycle(),
-                motoboy.getPlate()
+                motoboy.getPlate(),
+                toAddressResponse(motoboy.getAddress())
             );
         }
 
@@ -50,5 +49,27 @@ public class UserService {
             user.getBirthDate()
         );
     }
+
+    public User getAuthenticated(Authentication authentication) {
+
+        String email = authentication.getName();
+
+        User user = repository.findByEmail(email)
+            .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado"));
+        
+        return user;
+    }
+
+    private AddresResponse toAddressResponse(Address address) {
+        return new AddresResponse(
+            address.getCep(),
+            address.getLogradouro(),
+            address.getComplemento(),
+            address.getBairro(),
+            address.getLocalidade(),
+            address.getUf()
+        );
+    }
+
 
 }
