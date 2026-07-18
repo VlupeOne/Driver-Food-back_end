@@ -48,25 +48,25 @@ public class AuthService {
         motoboyService.save(user);
     }
 
-public void authenticate(LoginRequest loginRequest, HttpServletResponse response) {
-    try {
-        UsernamePasswordAuthenticationToken authenticationToken =
-                new UsernamePasswordAuthenticationToken(
-                        loginRequest.email(),
-                        loginRequest.password());
+    public void authenticate(LoginRequest loginRequest, HttpServletResponse response) {
+        try {
+            UsernamePasswordAuthenticationToken authenticationToken =
+                    new UsernamePasswordAuthenticationToken(
+                            loginRequest.email(),
+                            loginRequest.password());
 
-        Authentication authResult =
-                authenticationManagerBuilder.getObject().authenticate(authenticationToken);
+            Authentication authResult =
+                    authenticationManagerBuilder.getObject().authenticate(authenticationToken);
 
-        System.out.println("Autenticado!");
+            System.out.println("Autenticado!");
 
-        String jwt = jwtService.generateToken(authResult);
-        cookieService.addHttpOnlyCookie("jwt", jwt, 7 * 24 * 60 * 60, response);
+            String jwt = jwtService.generateToken(authResult);
+            cookieService.addHttpOnlyCookie("jwt", jwt, 7 * 24 * 60 * 60, response);
 
-    } catch (Exception e) {
-        e.printStackTrace();
-        throw e;
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw e;
+        }
     }
-}
 
 }

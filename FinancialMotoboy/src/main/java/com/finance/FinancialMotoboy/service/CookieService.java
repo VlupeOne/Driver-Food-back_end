@@ -11,7 +11,7 @@ public class CookieService {
     public void addHttpOnlyCookie(String name, String value, int maxAge, HttpServletResponse response){
         Cookie cookie = new Cookie(name,value);
         cookie.setHttpOnly(true);
-        cookie.setSecure(true);
+        cookie.setSecure(false); // desenvolvimento
         cookie.setPath("/");
         cookie.setMaxAge(maxAge);
 
