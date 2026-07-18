@@ -1,7 +1,12 @@
 package com.finance.FinancialMotoboy.entities;
 
 import java.time.LocalDate;
+import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
+
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -38,6 +43,13 @@ public class Motoboy extends User {
         this.motorcycle = motorcycle;
         this.plate = plate;
         this.address = address;
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(
+            new SimpleGrantedAuthority("ROLE_MOTOBOY")
+        );
     }
 
 }

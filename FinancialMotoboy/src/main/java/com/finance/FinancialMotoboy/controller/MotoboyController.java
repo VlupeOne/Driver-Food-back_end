@@ -7,6 +7,7 @@ import com.finance.FinancialMotoboy.controller.dtos.AddressResponse;
 import com.finance.FinancialMotoboy.service.MotoboyService;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping("/motoboy")
+@PreAuthorize("hasRole('MOTOBOY')")
 public class MotoboyController {
     private final MotoboyService service;
 
