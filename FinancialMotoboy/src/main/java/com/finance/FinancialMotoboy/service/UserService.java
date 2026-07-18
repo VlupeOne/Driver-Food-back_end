@@ -1,6 +1,9 @@
 package com.finance.FinancialMotoboy.service;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.finance.FinancialMotoboy.controller.dtos.UserResponse;
 import com.finance.FinancialMotoboy.entities.User;
 import com.finance.FinancialMotoboy.repositories.UserRepository;
 
@@ -23,6 +26,21 @@ public class UserService {
 
     public void save(User user) {
         repository.save(user);
+    }
+
+        public UserResponse getAuthenticatedUser(Authentication authentication) {
+
+        String email = authentication.getName();
+
+        User user = repository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado"));
+
+        return new UserResponse(
+                user.getName(),
+                user.getEmail(),
+                user.getCpf(),
+                user.getBirthDate()
+        );
     }
 
 }
