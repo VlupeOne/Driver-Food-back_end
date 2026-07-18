@@ -1,5 +1,4 @@
 package com.finance.FinancialMotoboy.service;
-
 import org.springframework.stereotype.Service;
 
 import com.finance.FinancialMotoboy.entities.User;
@@ -25,4 +24,5 @@ public class UserService {
     public void save(User user) {
         repository.save(user);
     }
+
 }
