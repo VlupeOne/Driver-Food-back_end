@@ -18,6 +18,10 @@ spring:
     console:
       enabled: true
 
-  logging:
-    level:
-        org.springframework.security: TRACE
+logging:
+  level:
+    org.springframework.security: TRACE
+
+jwt:
+  secret: 7d4e8c8b3d1f2a6b9e4f7c8d1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b
+  expiration: 86400000
