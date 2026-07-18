@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.finance.FinancialMotoboy.controller.dtos.UserResponse;
+import com.finance.FinancialMotoboy.controller.dtos.DefaultUserResponse;
 import com.finance.FinancialMotoboy.service.UserService;
 
 @RestController
@@ -20,8 +20,8 @@ public class UserController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<UserResponse> getAuthenticatedUser(Authentication authentication) {
-        UserResponse response = service.getAuthenticatedUser(authentication);
+    public ResponseEntity<DefaultUserResponse> getAuthenticatedUser(Authentication authentication) {
+        DefaultUserResponse response = service.getAuthenticatedUser(authentication);
 
         return ResponseEntity.ok(response);
     }

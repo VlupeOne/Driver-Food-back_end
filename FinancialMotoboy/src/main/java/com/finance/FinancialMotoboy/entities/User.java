@@ -3,7 +3,6 @@ package com.finance.FinancialMotoboy.entities;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.List;
 import java.util.UUID;
 
 import org.springframework.security.core.GrantedAuthority;
@@ -21,14 +20,14 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+@AllArgsConstructor
+@NoArgsConstructor
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
 @Entity
 @Table(name = "users")
 @Inheritance(strategy = InheritanceType.JOINED)
-public /*abstract*/ class User implements UserDetails{
+public abstract class User implements UserDetails{
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -51,7 +50,7 @@ public /*abstract*/ class User implements UserDetails{
 
     @Override
     public boolean isAccountNonExpired() {
-        return true;    
+        return true;
     }
 
     @Override

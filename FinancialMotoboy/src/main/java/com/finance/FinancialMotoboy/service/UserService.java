@@ -3,7 +3,10 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.finance.FinancialMotoboy.controller.dtos.DefaultUserResponse;
+import com.finance.FinancialMotoboy.controller.dtos.MotoboyResponse;
 import com.finance.FinancialMotoboy.controller.dtos.UserResponse;
+import com.finance.FinancialMotoboy.entities.Motoboy;
 import com.finance.FinancialMotoboy.entities.User;
 import com.finance.FinancialMotoboy.repositories.UserRepository;
 
@@ -24,22 +27,27 @@ public class UserService {
         }
     }
 
-    public void save(User user) {
-        repository.save(user);
-    }
-
-        public UserResponse getAuthenticatedUser(Authentication authentication) {
+    public DefaultUserResponse getAuthenticatedUser(Authentication authentication) {
 
         String email = authentication.getName();
 
         User user = repository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado"));
 
+        if (user instanceof Motoboy motoboy) {
+            return new MotoboyResponse(
+                motoboy.getName(),
+                motoboy.getEmail(),
+                motoboy.getMotorcycle(),
+                motoboy.getPlate()
+            );
+        }
+
         return new UserResponse(
-                user.getName(),
-                user.getEmail(),
-                user.getCpf(),
-                user.getBirthDate()
+            user.getName(),
+            user.getEmail(),
+            user.getCpf(),
+            user.getBirthDate()
         );
     }
 

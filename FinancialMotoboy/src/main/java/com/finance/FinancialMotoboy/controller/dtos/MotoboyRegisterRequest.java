@@ -2,12 +2,14 @@ package com.finance.FinancialMotoboy.controller.dtos;
 
 import java.time.LocalDate;
 
-public record RegisterRequest(
+public record MotoboyRegisterRequest(
     String name,
     String email,
     String cpf,
     LocalDate birthDate,
-    String password
+    String password,
+    String motorcycle,
+    String plate
 ) {
 
 }
