@@ -8,6 +8,8 @@ import java.util.UUID;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import com.finance.FinancialMotoboy.controller.dtos.DefaultUserResponse;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -37,6 +39,8 @@ public abstract class User implements UserDetails{
     private String password;
     private String cpf;
     private LocalDate birthDate;
+
+    public abstract DefaultUserResponse toResponse();
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

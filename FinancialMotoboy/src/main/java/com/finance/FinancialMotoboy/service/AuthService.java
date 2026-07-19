@@ -1,59 +1,54 @@
 package com.finance.FinancialMotoboy.service;
 
+import java.util.List;
+
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.finance.FinancialMotoboy.controller.dtos.DefaultUserRequest;
+import com.finance.FinancialMotoboy.controller.dtos.DefaultUserResponse;
 import com.finance.FinancialMotoboy.controller.dtos.LoginRequest;
-import com.finance.FinancialMotoboy.controller.dtos.MotoboyRegisterRequest;
-import com.finance.FinancialMotoboy.entities.Motoboy;
+import com.finance.FinancialMotoboy.service.Register.UserRegisterHandler;
 
 import jakarta.servlet.http.HttpServletResponse;
 
 @Service
 public class AuthService {
+    private final List<UserRegisterHandler> handlers;
     private final UserService userService;
-    private final MotoboyService motoboyService;
-    private final PasswordEncoder passwordEncoder;
     private final AuthenticationManagerBuilder authenticationManagerBuilder;
     private final JwtService jwtService;
     private final CookieService cookieService;
 
-    public AuthService(UserService userService, PasswordEncoder passwordEncoder, AuthenticationManagerBuilder authenticationManagerBuilder,
-        CookieService cookieService, JwtService jwtService, MotoboyService motoboyService) {
+    public AuthService(List<UserRegisterHandler> handlers, UserService userService, AuthenticationManagerBuilder authenticationManagerBuilder,
+        CookieService cookieService, JwtService jwtService) {
             this.userService = userService;
-            this.passwordEncoder = passwordEncoder;
             this.authenticationManagerBuilder = authenticationManagerBuilder;
             this.cookieService = cookieService;
             this.jwtService = jwtService;
-            this.motoboyService = motoboyService;
+            this.handlers = handlers;
     }
     
-    public void register(MotoboyRegisterRequest request) {
+    public DefaultUserResponse register(DefaultUserRequest request) {
         userService.verifyAttributes(request.email(), request.cpf());
 
-        Motoboy user = new Motoboy(
-            null,
-            request.name(),
-            request.email(),
-            passwordEncoder.encode(request.password()),
-            request.cpf(),
-            request.birthDate(),
-            request.motorcycle(),
-            request.plate()
-        );
-
-        motoboyService.save(user);
+        return handlers.stream()
+            .filter(handler -> handler.supports(request))
+            .findFirst()
+            .orElseThrow(() ->
+                new IllegalArgumentException("Tipo de usuário inválido")
+            )
+            .register(request);
     }
 
     public void authenticate(LoginRequest loginRequest, HttpServletResponse response) {
         try {
             UsernamePasswordAuthenticationToken authenticationToken =
-                    new UsernamePasswordAuthenticationToken(
-                            loginRequest.email(),
-                            loginRequest.password());
+                new UsernamePasswordAuthenticationToken(
+                    loginRequest.email(),
+                    loginRequest.password());
 
             Authentication authResult =
                     authenticationManagerBuilder.getObject().authenticate(authenticationToken);

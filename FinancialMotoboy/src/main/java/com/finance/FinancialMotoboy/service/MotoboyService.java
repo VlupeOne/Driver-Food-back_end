@@ -22,8 +22,8 @@ public class MotoboyService {
         this.userService = userService;
     }
 
-    public void save(Motoboy motoboy) {
-        repository.save(motoboy);
+    public Motoboy save(Motoboy motoboy){
+        return repository.save(motoboy);
     }
 
     public void saveAddress(Authentication authentication, AddressResponse addresResponse) {
@@ -79,18 +79,6 @@ public class MotoboyService {
             address.getLocalidade(),
             address.getUf()
         );
-    }
-
-    public Address update(AddressResponse response) {
-        return new Address(
-            response.cep(),
-            response.logradouro(),
-            response.complemento(),
-            response.bairro(),
-            response.localidade(),
-            response.uf()
-        );
-        
     }
 
 }
