@@ -1,21 +1,30 @@
 package com.finance.FinancialMotoboy.service;
 
+import java.time.Duration;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseCookie;
 import org.springframework.stereotype.Service;
 
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 
 @Service
 public class CookieService {
 
-    public void addHttpOnlyCookie(String name, String value, int maxAge, HttpServletResponse response){
-        Cookie cookie = new Cookie(name,value);
-        cookie.setHttpOnly(true);
-        cookie.setSecure(false); // desenvolvimento
-        cookie.setPath("/");
-        cookie.setMaxAge(maxAge);
+    public void addHttpOnlyCookie(String name, String value, int maxAge, HttpServletResponse response) {
 
-        response.addCookie(cookie);
+        ResponseCookie cookie = ResponseCookie
+                .from(name, value)
+                .httpOnly(true)
+                .secure(false) // desenvolvimento
+                .path("/")
+                .maxAge(Duration.ofSeconds(maxAge))
+                .sameSite("Lax")
+                .build();
+
+        response.addHeader(
+                HttpHeaders.SET_COOKIE,
+                cookie.toString()
+        );
     }
-
 }

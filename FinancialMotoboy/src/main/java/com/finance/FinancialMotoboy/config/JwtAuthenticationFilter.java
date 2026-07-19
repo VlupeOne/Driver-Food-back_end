@@ -49,21 +49,25 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
         }
 
-        if (token != null) {
-            String email = jwtService.extractUsername(token);
+    if (token != null && jwtService.isTokenValid(token)) {
 
-            UserDetails user = userDetailsService.loadUserByUsername(email);
+        String email = jwtService.extractUsername(token);
 
-            UsernamePasswordAuthenticationToken authentication =
-                new UsernamePasswordAuthenticationToken(
-                        user,
-                        null,
-                        user.getAuthorities()
-                );
+        UserDetails user =
+            userDetailsService.loadUserByUsername(email);
 
-            SecurityContextHolder.getContext()
-                .setAuthentication(authentication);
-        }
+        UsernamePasswordAuthenticationToken authentication =
+            new UsernamePasswordAuthenticationToken(
+                user,
+                null,
+                user.getAuthorities()
+            );
+
+        SecurityContextHolder
+            .getContext()
+            .setAuthentication(authentication);
+    }
+
 
         filterChain.doFilter(request, response);
     }

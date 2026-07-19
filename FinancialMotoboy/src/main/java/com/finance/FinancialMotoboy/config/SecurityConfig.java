@@ -51,7 +51,7 @@ public class SecurityConfig {
                     "/h2-console/**"
                 ).permitAll()
                 .requestMatchers(
-                    "/users/**"
+                    "/users/me"
                 ).authenticated()
                 .anyRequest().authenticated()
             )
