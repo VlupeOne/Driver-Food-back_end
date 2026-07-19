@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 import com.finance.FinancialMotoboy.controller.dtos.DefaultUserResponse;
 import com.finance.FinancialMotoboy.entities.User;
 import com.finance.FinancialMotoboy.repositories.UserRepository;
+import com.finance.FinancialMotoboy.service.exceptions.CpfAlreadyExistsException;
+import com.finance.FinancialMotoboy.service.exceptions.EmailAlreadyExistsException;
 
 @Service
 public class UserService {
@@ -17,10 +19,11 @@ public class UserService {
 
     public void verifyAttributes(String email, String cpf) {
         if (repository.existsByEmail(email)) {
-            throw new IllegalArgumentException("Email already exists");
+            throw new EmailAlreadyExistsException();
         }
+
         if (repository.existsByCpf(cpf)) {
-            throw new IllegalArgumentException("CPF already exists");
+            throw new CpfAlreadyExistsException();
         }
     }
 
