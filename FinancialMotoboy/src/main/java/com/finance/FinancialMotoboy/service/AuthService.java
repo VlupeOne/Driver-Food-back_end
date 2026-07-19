@@ -31,16 +31,30 @@ public class AuthService {
             this.handlers = handlers;
     }
     
-    public DefaultUserResponse register(DefaultUserRequest request) {
-        userService.verifyAttributes(request.email(), request.cpf());
+    public DefaultUserResponse register(DefaultUserRequest request, HttpServletResponse response) {
+        userService.verifyAttributes(
+            request.email(),
+            request.cpf()
+        );
 
-        return handlers.stream()
-            .filter(handler -> handler.supports(request))
-            .findFirst()
-            .orElseThrow(() ->
-                new IllegalArgumentException("Tipo de usuário inválido")
-            )
-            .register(request);
+        DefaultUserResponse user =
+            handlers.stream()
+                .filter(handler -> handler.supports(request))
+                .findFirst()
+                .orElseThrow(() ->
+                    new IllegalArgumentException("Tipo de usuário inválido")
+                )
+                .register(request);
+
+        authenticate(
+            new LoginRequest(
+                request.email(),
+                request.password()
+            ),
+            response
+        );
+
+        return user;
     }
 
     public void authenticate(LoginRequest loginRequest, HttpServletResponse response) {

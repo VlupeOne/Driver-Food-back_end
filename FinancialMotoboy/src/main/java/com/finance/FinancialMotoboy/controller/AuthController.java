@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.finance.FinancialMotoboy.controller.dtos.DefaultUserRequest;
+import com.finance.FinancialMotoboy.controller.dtos.DefaultUserResponse;
 import com.finance.FinancialMotoboy.controller.dtos.LoginRequest;
 import com.finance.FinancialMotoboy.service.AuthService;
 
@@ -23,9 +24,10 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<String> register(@RequestBody DefaultUserRequest request) {
-        service.register(request);
-        return ResponseEntity.status(200).body("User registered successfully");
+    public ResponseEntity<DefaultUserResponse> register(@RequestBody DefaultUserRequest request, HttpServletResponse response) {
+        return ResponseEntity.ok(
+            service.register(request, response)
+        );
     }
 
     @PostMapping("/login")

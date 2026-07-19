@@ -61,7 +61,12 @@ public class Motoboy extends User {
                     address.getLocalidade(),
                     address.getUf()
                 )
-                : null
+                : null,
+            getAuthorities()
+                .stream()
+                .findFirst()
+                .map(GrantedAuthority::getAuthority)
+                .orElse(null)
         );
     }
 

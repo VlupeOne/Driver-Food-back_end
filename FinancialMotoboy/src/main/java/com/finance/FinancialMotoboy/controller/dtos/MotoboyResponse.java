@@ -5,6 +5,7 @@ public record MotoboyResponse(
     String email,
     String motorcycle,
     String plate,
-    AddressResponse addresResponse
+    AddressResponse addresResponse,
+    String role
 )implements DefaultUserResponse {
 }
