@@ -21,15 +21,24 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import com.finance.FinancialMotoboy.config.exceptions.CustomAccessDeniedHandler;
+import com.finance.FinancialMotoboy.config.exceptions.CustomAuthenticationEntryPoint;
+
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
 
-    private JwtAuthenticationFilter jwtAuthenticationFilter;
-    
-    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+private final JwtAuthenticationFilter jwtAuthenticationFilter;
+private final CustomAuthenticationEntryPoint authenticationEntryPoint;
+private final CustomAccessDeniedHandler accessDeniedHandler;
+
+
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter, CustomAuthenticationEntryPoint authenticationEntryPoint,
+        CustomAccessDeniedHandler accessDeniedHandler) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+        this.authenticationEntryPoint = authenticationEntryPoint;
+        this.accessDeniedHandler = accessDeniedHandler;
     }
 
     @Bean
@@ -37,23 +46,20 @@ public class SecurityConfig {
         return http
             .cors(Customizer.withDefaults())
             .csrf(csrf -> csrf.disable())
-
             .sessionManagement(session ->
                 session.sessionCreationPolicy(
                     SessionCreationPolicy.STATELESS
                 )
             )
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(
-                    "/auth/**"
-                ).permitAll()
-                .requestMatchers(
-                    "/h2-console/**"
-                ).permitAll()
-                .requestMatchers(
-                    "/users/me"
-                ).authenticated()
+                .requestMatchers("/auth/**").permitAll()
+                .requestMatchers("/h2-console/**").permitAll()
+                .requestMatchers("/users/me").authenticated()
                 .anyRequest().authenticated()
+            )
+            .exceptionHandling(exception -> exception
+                .authenticationEntryPoint(authenticationEntryPoint)
+                .accessDeniedHandler(accessDeniedHandler)
             )
             .addFilterBefore(
                 jwtAuthenticationFilter,
@@ -61,6 +67,7 @@ public class SecurityConfig {
             )
             .build();
     }
+
 
     @Bean
     PasswordEncoder passwordEncoder() {
